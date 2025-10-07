@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import GiftCard from "@/components/GiftCard";
 import AboutSection from "@/components/AboutSection";
 import OrderFormModal from "@/components/OrderFormModal";
+import Footer from "@/components/Footer";
 import { Link } from "wouter";
 
 import giftImage1 from "@assets/stock_images/luxury_flower_bouque_70179618.jpg";
@@ -16,7 +17,8 @@ const gifts = [
     name: "QE ORIGINAL SET",
     description: "Premium",
     items: ["Large Flower Bouquet", "Premium Chocolates", "Luxury Diffuser"],
-    price: "$120",
+    price: "₩170,000 KRW",
+    priceKrw: 170000,
     image: giftImage1,
   },
   {
@@ -24,7 +26,8 @@ const gifts = [
     name: "LUXURY EDITION",
     description: "For your hardworking self",
     items: ["Charcoal Bathrobe", "Scented Candle", "Premium Tea", "Body Scrub"],
-    price: "$150",
+    price: "₩220,000 KRW",
+    priceKrw: 220000,
     image: giftImage2,
   },
   {
@@ -32,7 +35,8 @@ const gifts = [
     name: "WINE & ROSE PACKAGE",
     description: "Romantic Set",
     items: ["Premium Wine", "Gourmet Chocolates", "Luxury Rose Bouquet", "Handwritten Letter"],
-    price: "$180",
+    price: "₩200,000 KRW",
+    priceKrw: 200000,
     image: giftImage3,
   },
   {
@@ -40,7 +44,8 @@ const gifts = [
     name: "100 ROSES BOUQUET",
     description: "Ultimate Romance",
     items: ["100 Premium Roses", "Elegant Wrapping", "Care Instructions", "Free Delivery"],
-    price: "$250",
+    price: "₩500,000 KRW",
+    priceKrw: 500000,
     image: giftImage4,
   },
 ];
@@ -61,10 +66,8 @@ export default function Home() {
           <h1 className="font-serif text-2xl md:text-3xl font-medium text-foreground">
             QE
           </h1>
-          <Link href="/admin">
-            <a className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-admin">
-              Admin
-            </a>
+          <Link href="/admin" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-admin">
+            Admin
           </Link>
         </div>
       </header>
@@ -109,13 +112,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="py-12 bg-accent/20 border-t border-border">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm text-muted-foreground">
-            © 2024 QE. Connecting hearts beyond borders.
-          </p>
-        </div>
-      </footer>
+      <Footer />
 
       <OrderFormModal
         isOpen={isFormOpen}

@@ -7,6 +7,7 @@ interface GiftCardProps {
   description: string;
   items: string[];
   price: string;
+  priceKrw: number;
   image: string;
   onSelectGift: (giftId: string) => void;
 }
