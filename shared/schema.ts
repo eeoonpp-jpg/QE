@@ -43,7 +43,10 @@ export const insertOrderSchema = createInsertSchema(orders).omit({
   senderEmail: z.string().email("Invalid email format"),
   receiverPhone: z.string().regex(/^\+82\s?\d{2,3}-?\d{3,4}-?\d{4}$/, "Phone must be in +82 format"),
   preferredDate: z.string().min(1, "Delivery date is required"),
-});
+}).refine(
+  (data) => !data.message || data.message.length <= 300,
+  { message: "Message must be 300 characters or less", path: ["message"] }
+);
 
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
 export type Order = typeof orders.$inferSelect;
